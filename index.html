@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GONE WILD — The Podcast</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Cabin:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --forest: #1a2e1a;
+    --moss: #2d4a1e;
+    --bark: #5c3d1e;
+    --fire: #e8651a;
+    --ember: #f5a623;
+    --cream: #f0e8d0;
+    --smoke: #c4b99a;
+    --sky: #7fb3c8;
+    --night: #0d1a0d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--night);
+    color: var(--cream);
+    font-family: 'Cabin', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 80%, rgba(232,101,26,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 20%, rgba(45,74,30,0.6) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 10%, rgba(127,179,200,0.1) 0%, transparent 40%),
+      linear-gradient(180deg, #0d1a0d 0%, #1a2e1a 50%, #0d1a0d 100%);
+  }
+
+  /* Mountains SVG background */
+  .mountains {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    opacity: 0.35;
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Campfire glow */
+  .campfire-glow {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(232,101,26,0.4) 0%, rgba(245,166,35,0.1) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: flicker 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); opacity: 0.7; }
+    50% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    100% { transform: translateX(-50%) scale(0.95); opacity: 0.8; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    animation: fadeUp 1s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--fire);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+
+  .channel-name {
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(4rem, 15vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    text-shadow:
+      0 0 60px rgba(232,101,26,0.5),
+      0 0 120px rgba(232,101,26,0.2),
+      4px 4px 0px var(--bark);
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .channel-name span {
+    color: var(--fire);
+    display: block;
+  }
+
+  .tagline {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--smoke);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .btn-primary {
+    background: var(--fire);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Cabin', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--ember);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(240,232,208,0.4);
+    padding: 1rem 2.5rem;
+    font-family: 'Cabin', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--fire);
+    color: var(--fire);
+    transform: translateY(-2px);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--smoke);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 10;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .scroll-hint::after {
+    content: '↓';
+    font-size: 1.2rem;
+  }
+
+  /* CONCEPT SECTION */
+  .concept {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .concept { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--fire);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-text {
+    color: var(--smoke);
+    line-height: 1.8;
+    font-size: 1.05rem;
+  }
+
+  .concept-visual {
+    position: relative;
+    height: 350px;
+    background: linear-gradient(135deg, var(--moss), var(--forest));
+    border: 1px solid rgba(240,232,208,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .concept-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 80%, rgba(232,101,26,0.3), transparent 60%);
+  }
+
+  .concept-icon {
+    font-size: 5rem;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 20px rgba(232,101,26,0.6));
+    animation: float 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+  }
+
+  /* EPISODE FORMAT */
+  .format-section {
+    background: linear-gradient(180deg, transparent, rgba(45,74,30,0.2), transparent);
+    padding: 6rem 2rem;
+  }
+
+  .format-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .format-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .episodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .episode-card {
+    background: rgba(240,232,208,0.04);
+    border: 1px solid rgba(240,232,208,0.1);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    overflow: hidden;
+  }
+
+  .episode-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--fire);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .episode-card:hover {
+    border-color: rgba(232,101,26,0.4);
+    transform: translateY(-4px);
+  }
+
+  .episode-card:hover::before { transform: scaleX(1); }
+
+  .ep-number {
+    font-family: 'Black Ops One', cursive;
+    font-size: 3rem;
+    color: rgba(232,101,26,0.2);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .ep-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+  .ep-title {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .ep-desc {
+    font-size: 0.9rem;
+    color: var(--smoke);
+    line-height: 1.6;
+  }
+
+  /* STATS */
+  .stats-section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: rgba(240,232,208,0.1);
+    border: 1px solid rgba(240,232,208,0.1);
+  }
+
+  .stat-box {
+    background: var(--night);
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .stat-box:hover { background: rgba(45,74,30,0.3); }
+
+  .stat-number {
+    font-family: 'Black Ops One', cursive;
+    font-size: 3.5rem;
+    color: var(--fire);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-top: 0.5rem;
+  }
+
+  /* GUEST TYPES */
+  .guests-section {
+    padding: 6rem 2rem;
+    background: rgba(45,74,30,0.1);
+  }
+
+  .guests-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .guests-header { text-align: center; margin-bottom: 3rem; }
+
+  .guest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .guest-tag {
+    border: 2px solid rgba(232,101,26,0.4);
+    padding: 0.8rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cream);
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .guest-tag:hover {
+    background: rgba(232,101,26,0.2);
+    border-color: var(--fire);
+  }
+
+  /* YOUTUBE SECTION */
+  .youtube-section {
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .youtube-inner { max-width: 700px; margin: 0 auto; }
+
+  .yt-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.5rem;
+    color: var(--cream);
+  }
+
+  .yt-icon {
+    width: 48px; height: 48px;
+    background: #ff0000;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .yt-subscribe {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: #ff0000;
+    color: white;
+    padding: 1.1rem 2.5rem;
+    font-family: 'Cabin', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 2rem;
+  }
+
+  .yt-subscribe:hover {
+    background: #cc0000;
+    transform: scale(1.04);
+  }
+
+  .channel-handle {
+    font-family: 'Black Ops One', cursive;
+    font-size: 2rem;
+    color: var(--fire);
+    margin: 1rem 0;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(240,232,208,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--smoke);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer strong {
+    font-family: 'Black Ops One', cursive;
+    color: var(--fire);
+    letter-spacing: 0.1em;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--fire);
+    margin: 1.5rem auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Mountains -->
+  <svg class="mountains" viewBox="0 0 1440 500" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,500 200,150 400,400 600,100 800,350 1000,80 1200,300 1440,200 1440,500" fill="#1a2e1a" opacity="0.8"/>
+    <polygon points="0,500 150,250 350,420 550,180 750,380 950,140 1150,320 1440,220 1440,500" fill="#2d4a1e" opacity="0.6"/>
+    <polygon points="0,500 100,350 300,460 500,300 700,430 900,260 1100,400 1300,310 1440,380 1440,500" fill="#1a2e1a" opacity="0.9"/>
+  </svg>
+
+  <div class="campfire-glow"></div>
+
+  <div class="hero-content">
+    <div class="badge">🎙️ New YouTube Channel</div>
+    <h1 class="channel-name">
+      GONE
+      <span>WILD</span>
+    </h1>
+    <p class="tagline">Real conversations. Raw nature. Famous faces.</p>
+    <div class="hero-cta">
+      <a href="https://www.youtube.com/@Shubham._.chauhan" target="_blank" class="btn-primary">🔔 Subscribe Now</a>
+      <a href="#about" class="btn-secondary">Watch Trailer</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept" id="about">
+  <div>
+    <div class="section-label">The Concept</div>
+    <h2 class="section-title">No Studios.<br/>No Scripts.<br/>Just Wild.</h2>
+    <p class="section-text">
+      We take the world's most interesting people — athletes, artists, entrepreneurs, creators — and bring them deep into the wild. No green rooms. No teleprompters. Just a trail, a tent, a campfire, and the most honest conversation you'll ever hear.
+      <br/><br/>
+      When you're miles from civilization, carrying your own gear, watching the sun drop behind the peaks — people talk differently. That's where the real stories live.
+    </p>
+  </div>
+  <div class="concept-visual">
+    <div class="concept-icon">🏕️</div>
+  </div>
+</section>
+
+<!-- FORMAT -->
+<section class="format-section">
+  <div class="format-inner">
+    <div class="format-header">
+      <div class="section-label">Episode Structure</div>
+      <h2 class="section-title">Every Episode<br/>is an Adventure</h2>
+    </div>
+    <div class="episodes-grid">
+      <div class="episode-card">
+        <div class="ep-number">01</div>
+        <div class="ep-icon">🧭</div>
+        <div class="ep-title">The Journey In</div>
+        <p class="ep-desc">We hike in. The guest carries their own pack. First real conversations happen on the trail — no cameras in their face, just moving.</p>
+      </div>
+      <div class="episode-card">
+        <div class="ep-number">02</div>
+        <div class="ep-icon">🔥</div>
+        <div class="ep-title">Around the Fire</div>
+        <p class="ep-desc">The main sit-down. Campfire lit, stars above. We go deep — life, failures, fears, the stories they've never told in a studio.</p>
+      </div>
+      <div class="episode-card">
+        <div class="ep-number">03</div>
+        <div class="ep-icon">🌄</div>
+        <div class="ep-title">Morning Summit</div>
+        <p class="ep-desc">Rise before dawn. Hike to the peak. The final, unscripted conversation at the top — where raw honesty lives.</p>
+      </div>
+      <div class="episode-card">
+        <div class="ep-number">04</div>
+        <div class="ep-icon">🎥</div>
+        <div class="ep-title">The Raw Cut</div>
+        <p class="ep-desc">Full unedited episode on YouTube. Short viral clips for Reels & TikTok. Audio-only version for podcast platforms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-box">
+      <span class="stat-number">24h</span>
+      <div class="stat-label">In the Wild Per Episode</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number">0</span>
+      <div class="stat-label">Scripts or Teleprompters</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number">∞</span>
+      <div class="stat-label">Real Stories Untold</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number">100%</span>
+      <div class="stat-label">Unfiltered & Authentic</div>
+    </div>
+  </div>
+</section>
+
+<!-- GUESTS -->
+<section class="guests-section">
+  <div class="guests-inner">
+    <div class="guests-header">
+      <div class="section-label">Guest Universe</div>
+      <h2 class="section-title">Who's Coming<br/>Into the Wild</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="guest-tags">
+      <div class="guest-tag">🏆 Athletes</div>
+      <div class="guest-tag">🎬 Filmmakers</div>
+      <div class="guest-tag">🎵 Musicians</div>
+      <div class="guest-tag">💼 Entrepreneurs</div>
+      <div class="guest-tag">🎭 Comedians</div>
+      <div class="guest-tag">🚀 Scientists</div>
+      <div class="guest-tag">📚 Authors</div>
+      <div class="guest-tag">🌍 Explorers</div>
+      <div class="guest-tag">🎮 Creators</div>
+      <div class="guest-tag">🏛️ Visionaries</div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE CTA -->
+<section class="youtube-section" id="subscribe">
+  <div class="youtube-inner">
+    <div class="section-label">Find Us On</div>
+    <div class="yt-logo">
+      <div class="yt-icon">▶️</div>
+      YouTube
+    </div>
+    <div class="channel-handle">@Shubham._.chauhan</div>
+    <p class="section-text">
+      New episodes dropping every two weeks. Subscribe and hit the bell — because you don't want to miss the moment a world-famous guest carries a 15kg pack up a mountain in Himachal and starts telling the truth.
+    </p>
+    <a href="https://www.youtube.com/@Shubham._.chauhan" target="_blank" class="yt-subscribe">
+      ▶️ &nbsp; Subscribe on YouTube
+    </a>
+  </div>
+</section>
+
+<footer>
+  <strong>GONE WILD PODCAST</strong>
+  <p style="margin-top:0.5rem">Into the wild. Into the real. 🏔️</p>
+</footer>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      top: ${Math.random() * 60}%;
+      left: ${Math.random() * 100}%;
+      --dur: ${Math.random() * 3 + 1.5}s;
+      animation-delay: ${Math.random() * 3}s;
+    `;
+    starsEl.appendChild(star);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.episode-card, .stat-box, .guest-tag').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
